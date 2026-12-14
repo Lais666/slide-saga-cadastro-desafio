@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Como cadastrar um desafio na Saga SENAI de Inovação</title>
+<meta name="claude:search" content="Apresentação de aula em slides animados, 16:9, tema claro com vermelho e azul, ensinando a cadastrar um desafio da indústria na plataforma Saga SENAI de Inovação. Navega com setas, revela passos e mostra formulários e contadores animados.">
 <link rel="stylesheet" href="deck/deck.css?v=2">
 <style>
   body { --acento:#D7141D; --acento2:#0B3D91; --frio:#0A8A94; }
@@ -51,13 +52,116 @@
   #capa .c2 { left:1260px; top:560px; }
   #capa .c3 { left:620px; top:120px; }
   #capa .sig { left:1300px; top:840px; font:500 18px/1 var(--mono); color:var(--cinza); }
+  /* compartilhado: slides com arte à direita */
+  .slide .arte { left:560px; top:0; width:1040px; height:900px; overflow:hidden; }
+  .slide .arte img { width:1600px; height:900px; margin-left:-560px; display:block; animation: kb 18s var(--ease) infinite alternate; transform-origin:75% 55%; }
+  .slide .veu { left:0; top:0; width:1600px; height:900px; pointer-events:none; background:linear-gradient(90deg, rgba(240,240,236,1) 0%, rgba(240,240,236,.96) 36%, rgba(240,240,236,0) 58%); }
+  .slide .olho { left:96px; top:150px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  .slide .olho i { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--acento); margin-right:14px; vertical-align:middle; animation:pulsa 1.6s infinite; }
+  .azul { color:var(--acento2); }
+  .lead { left:96px; top:290px; width:1300px; }
+
+  #impacto h1, #regra h1, #fim h1 { left:88px; top:200px; font-size:118px; line-height:.95; }
+  #impacto h1 span, #regra h1 span, #fim h1 span { display:block; }
+  #regra h1 { font-size:150px; }
+  #regra::after { content:""; position:absolute; right:-120px; top:120px; width:640px; height:640px; border-radius:50%; border:2px dashed var(--acento); opacity:.25; animation:gira 40s linear infinite; }
+  @keyframes gira { to { transform:rotate(360deg) } }
+
+  #saga .grade3 { top:380px; }
+  #vantagens .lista { left:96px; top:300px; width:820px; }
+  #vantagens .lista b { color:var(--tinta); }
+  #vantagens .zero { left:1000px; top:300px; width:504px; padding:40px; }
+  #vantagens .zero b { display:block; font:400 170px/1 var(--tit); color:var(--acento); margin:18px 0 10px; }
+  #vantagens .zero p { margin:0; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  #jornada .trilho { left:96px; top:392px; width:1408px; height:40px; color:var(--cinza); }
+  #jornada .passos { left:96px; top:340px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+  #jornada .p { text-align:left; }
+  #jornada .p i { display:grid; place-items:center; width:84px; height:84px; border-radius:50%; background:var(--acento); color:#fff; font:400 44px/1 var(--tit); font-style:normal; box-shadow:0 0 0 10px var(--papel); margin-bottom:34px; }
+  #jornada .p:nth-child(2) i { background:var(--acento2); } #jornada .p:nth-child(3) i { background:var(--frio); } #jornada .p:nth-child(4) i { background:var(--tinta); }
+  #jornada .p .icw { width:56px; height:56px; color:var(--tinta); }
+  #jornada .p h3 { margin:14px 0 8px; font:400 46px/1 var(--tit); text-transform:uppercase; }
+  #jornada .p p { margin:0; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  #conta .etapas { left:96px; top:310px; width:720px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:34px; }
+  #conta .etapas li { font:500 28px/1.35 var(--txt); color:var(--tinta2); display:flex; gap:22px; align-items:center; }
+  #conta .etapas li > b:first-child { flex:none; display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--acento); color:#fff; font:400 30px/1 var(--tit); }
+  #conta code { font:600 26px/1 var(--mono); color:var(--acento2); }
+  .mini-btn { background:var(--acento); color:#fff; padding:8px 14px; border-radius:8px; font:800 18px/1 var(--txt); letter-spacing:.05em; }
+  #conta .modal { left:930px; top:250px; width:560px; padding:30px 40px 36px; border-radius:20px; }
+  #conta .abas { display:flex; justify-content:center; gap:60px; font:700 18px/1 var(--txt); color:var(--cinza); margin-bottom:24px; }
+  #conta .abas .on { color:var(--acento2); border-bottom:3px solid var(--acento2); padding-bottom:8px; }
+  #conta label { display:block; font:500 16px/1 var(--txt); color:var(--cinza); border-bottom:2px solid var(--linha); padding:14px 0 10px; margin-bottom:8px; }
+  #conta label span { display:block; min-height:26px; margin-top:8px; font:600 22px/1.1 var(--txt); color:var(--tinta); }
+  #conta .tog { margin:18px 0; font:500 16px/1.3 var(--txt); color:var(--tinta2); display:flex; gap:12px; align-items:center; }
+  #conta .tog i { flex:none; width:42px; height:22px; border-radius:11px; background:#E07A1F; position:relative; }
+  #conta .tog i::after { content:""; position:absolute; right:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; }
+  #conta .enviar { background:#E0641B; color:#fff; text-align:center; padding:16px; border-radius:30px; font:700 20px/1 var(--txt); animation:pulsa2 2s infinite 4s; }
+  @keyframes pulsa2 { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+
+  #empresa .sel-mock { left:96px; top:310px; width:560px; padding:34px 36px 40px; }
+  #empresa .lbl { font:500 22px/1 var(--txt); color:var(--cinza); }
+  #empresa .caixa { margin:12px 0 22px; border:2px solid var(--linha); border-radius:10px; padding:16px 18px; font:500 24px/1 var(--txt); display:flex; justify-content:space-between; }
+  #empresa .vazio { font:600 24px/1.3 var(--txt); color:var(--tinta); margin-bottom:16px; }
+  #empresa .link-novo { display:inline-block; font:700 24px/1.3 var(--txt); color:var(--acento2); text-decoration:underline; padding:10px 14px; border-radius:10px; background:rgba(11,61,145,.08); outline:3px solid var(--acento2); animation:pisca 1.8s ease-in-out infinite 1.4s; }
+  @keyframes pisca { 50%{ background:rgba(11,61,145,.2); transform:scale(1.03);} }
+  #empresa .cursor2 { position:absolute; left:420px; top:250px; width:40px; height:40px; animation:aponta 1.8s ease-in-out infinite 1.4s; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+  @keyframes aponta { 50%{ transform:translate(-8px,-8px) scale(.9);} }
+  #empresa .seta-emp { left:680px; top:440px; width:120px; height:60px; color:var(--acento); }
+  #empresa .nova { left:830px; top:250px; width:674px; padding:28px 34px; }
+  #empresa .nova h3 { margin:0 0 14px; font:800 34px/1 var(--txt); color:#0067B1; }
+  #empresa .nova .campo { border:2px solid var(--linha); border-radius:8px; padding:11px 14px; margin-bottom:10px; font:600 20px/1.1 var(--txt); display:flex; gap:6px; }
+  #empresa .nova .campo b { color:var(--acento); } #empresa .nova .campo i { margin-left:auto; font-style:normal; color:var(--cinza); }
+  #empresa .porte { width:100%; border-collapse:collapse; margin-top:8px; font:500 17px/1.2 var(--txt); }
+  #empresa .porte th { background:#E3B50E; color:var(--tinta); text-align:left; padding:8px 10px; font-weight:800; }
+  #empresa .porte td { background:#F5F5F5; padding:7px 10px; border-top:1px solid #ccc; color:var(--tinta2); }
+  #empresa .dica-emp { left:96px; top:690px; width:560px; padding:20px 26px; font:500 22px/1.35 var(--txt); color:var(--tinta2); border-left:8px solid var(--acento2); }
+  #empresa .dica-emp b { color:var(--acento2); }
+
+  #ficha .form { left:96px; top:290px; width:1408px; display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:28px; }
+  #ficha .grupo { padding:26px 28px; display:flex; flex-direction:column; gap:12px; }
+  #ficha .grupo .cod { margin-bottom:6px; }
+  #ficha .campo { font:600 21px/1.2 var(--txt); color:var(--tinta); border:2px solid var(--linha); border-radius:10px; padding:14px 16px; background:#fff; position:relative; }
+  #ficha .campo::after { content:"*"; color:var(--acento); margin-left:4px; }
+  #ficha .campo.opc { color:var(--cinza); border-style:dashed; } #ficha .campo.opc::after { content:""; }
+  #ficha .salvar { margin-top:auto; background:var(--acento2); color:#fff; text-align:center; padding:16px; border-radius:10px; font:800 22px/1 var(--txt); letter-spacing:.06em; }
+  #ficha .dica-ficha { left:96px; top:810px; font:500 22px/1.3 var(--txt); color:var(--tinta2); }
+
+  #comparar .vs { top:300px; width:680px; padding:34px 40px; border-top:10px solid; }
+  #comparar .ruim { left:96px; border-color:var(--cinza); opacity:.85; }
+  #comparar .bom { left:824px; border-color:var(--ok, #1E9E5A); }
+  #comparar .selo { position:absolute; right:30px; top:24px; font:400 64px/1 var(--tit); }
+  #comparar .ruim .selo { color:var(--acento); } #comparar .bom .selo { color:#1E9E5A; }
+  #comparar h3 { margin:0 0 14px; font:400 50px/1 var(--tit); text-transform:uppercase; }
+  #comparar .vs p { margin:0; font:500 28px/1.4 var(--txt); color:var(--tinta2); font-style:italic; }
+  #comparar .ruim p { text-decoration:line-through; text-decoration-color:rgba(215,20,29,.6); }
+  #comparar .chips { left:96px; top:640px; width:1408px; list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:16px; }
+  #comparar .chips li { background:#fff; border:2px solid var(--tinta); padding:14px 22px; font:700 22px/1 var(--txt); }
+
+  #formula .molde { left:96px; top:310px; width:1408px; padding:50px 60px; }
+  #formula .molde p { margin:0 0 28px; font:500 40px/1.5 var(--txt); color:var(--tinta2); }
+  #formula u { text-decoration:none; color:var(--tinta); font-weight:700; border-bottom:4px solid var(--frio); padding:0 4px; }
+  #formula u.r { border-color:var(--acento); color:var(--acento); } #formula u.a { border-color:var(--acento2); color:var(--acento2); }
+
+  #numeros .grade3.big { top:290px; gap:24px; }
+  #numeros .big .card { padding:26px 32px; }
+  #numeros .big .card b { font:400 92px/1 var(--tit); color:var(--acento); }
+  #numeros .big .card:nth-child(3n+2) b { color:var(--acento2); } #numeros .big .card:nth-child(3n) b { color:var(--frio); }
+  #numeros .fonte { left:96px; top:820px; font:500 16px/1 var(--mono); color:var(--cinza); }
+
+  #fim .btn { left:96px; top:690px; padding:22px 38px; border-radius:14px; background:var(--acento); color:#fff; font:800 26px/1 var(--txt); box-shadow:0 14px 30px -10px rgba(215,20,29,.6); }
+  #fim .sub { left:96px; top:790px; width:640px; font:400 24px/1.4 var(--txt); color:var(--tinta2); }
+  #ficha .campo.escola::after { content:""; }
+  #ficha .campo.escola { border:3px solid var(--acento); background:#FFF4F4; box-shadow:0 0 0 6px rgba(215,20,29,.12); animation:brilha 2.2s ease-in-out infinite; }
+  #ficha .campo.escola .sel { display:block; margin-top:8px; padding:10px 12px; border-radius:8px; background:var(--acento); color:#fff; font:800 18px/1.25 var(--txt); }
+  @keyframes brilha { 0%,100%{box-shadow:0 0 0 6px rgba(215,20,29,.12)} 50%{box-shadow:0 0 0 14px rgba(215,20,29,.05)} }
 </style>
 </head>
 <body data-titulo="Saga SENAI de Inovação · Cadastro de Desafios" data-tema="papel">
 <div id="stage">
 
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <div class="arte zoom" style="--d:0"><img src="img/capa.png" alt="Estudantes conectados a uma fábrica por uma ideia"></div>
+    <div class="arte zoom" style="--d:0"><img src="img/capa.png" alt="Estudantes conectados a uma empresa por uma ideia"></div>
     <div class="veu"></div>
 
     <div class="chip c1 enr flutua" style="--d:1400">🏭 Empresa <b>lança</b> o desafio</div>
@@ -69,7 +173,7 @@
       <span class="en" style="--d:250" data-scr>CADASTRE</span>
       <span class="en" style="--d:400">SEU <span class="destaque" style="display:inline">DESAFIO</span></span>
     </h1>
-    <p class="sub en" style="--d:650">Do desafio da fábrica à solução dos alunos: o passo a passo para publicar uma <b>Demanda da Indústria</b> na plataforma.</p>
+    <p class="sub en" style="--d:650">Do desafio da empresa à solução dos alunos: o passo a passo para publicar uma <b>Demanda da Indústria</b> na plataforma.</p>
 
     <div class="btn pop" style="--d:900">CADASTRE SEU DESAFIO →</div>
     <div class="ripple"></div>
@@ -81,6 +185,167 @@
       <div data-conta="137882" data-mil>0<small>soluções</small></div>
     </div>
     <div class="sig en" style="--d:1300">gpinovacao.senai.br</div>
+  </section>
+
+  <!-- 02 IMPACTO -->
+  <section class="slide liso" id="impacto" data-nome="Pergunta">
+    <div class="arte zoom"><img src="img/desafio.png" alt="" onerror="this.style.display='none'"></div>
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// 02 · PARA COMEÇAR</div>
+    <h1 class="mega"><span class="en" style="--d:200">QUAL</span><span class="en destaque" style="--d:350" data-scr>DESAFIO</span><span class="en" style="--d:500">DA SUA EMPRESA</span><span class="en" style="--d:650">MERECE UMA</span><span class="en azul" style="--d:800">SOLUÇÃO?</span></h1>
+  </section>
+
+  <!-- 03 SAGA -->
+  <section class="slide" id="saga" data-nome="A Saga SENAI">
+    <header class="cab"><span class="cod">// 03 · o que é</span><h2 class="tit enx">A Saga SENAI de Inovação</h2></header>
+    <p class="texto lead en" style="--d:150">Uma jornada que leva <b>desafios reais da indústria</b> para dentro da sala de aula.</p>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:300"><div class="icw" data-ic="raio"></div><h3>Grand Prix</h3><p>Maratona de 24 a 72h. Equipes, as “escuderias”, criam soluções para desafios da indústria.</p></div>
+      <div class="card canto pop" style="--d:450"><div class="icw" data-ic="caneta"></div><h3>Integra SENAI</h3><p>Projeto Integrador com Design Thinking até um protótipo de média fidelidade.</p></div>
+      <div class="card canto pop" style="--d:600"><div class="icw" data-ic="foguete"></div><h3>Inova SENAI</h3><p>Transforma o protótipo em modelo de negócio e apresenta a investidores.</p></div>
+    </div>
+  </section>
+
+  <!-- 04 VANTAGENS -->
+  <section class="slide" id="vantagens" data-nome="Por que cadastrar">
+    <header class="cab"><span class="cod">// 04 · para a empresa</span><h2 class="tit enx">Por que cadastrar?</h2></header>
+    <ul class="lista">
+      <li data-s="1"><b>Soluções</b> de alunos do SENAI de todo o país</li>
+      <li data-s="2"><b>Novos talentos</b> identificados na prática</li>
+      <li data-s="3"><b>Cultura de inovação</b> no ensino profissional</li>
+      <li data-s="4"><b>A ideia vira produto</b> se a empresa quiser investir</li>
+    </ul>
+    <div class="zero cx canto carimbo" style="--d:400">
+      <span class="cod">custo para cadastrar</span>
+      <b>R$ 0</b>
+      <p>Sem custo direto para publicar o desafio nem para acessar as soluções.</p>
+    </div>
+  </section>
+
+  <!-- 05 JORNADA -->
+  <section class="slide" id="jornada" data-nome="A jornada">
+    <header class="cab"><span class="cod">// 05 · como funciona</span><h2 class="tit enx">Do desafio à solução</h2></header>
+    <svg class="trilho" viewBox="0 0 1408 40" fill="none"><path class="desenha" style="--d:200" d="M20 20H1388" stroke="currentColor" stroke-width="4" stroke-dasharray="10 10"/></svg>
+    <div class="passos">
+      <div class="p" data-s="1"><i>1</i><div class="icw" data-ic="pasta"></div><h3>Coleta</h3><p>A empresa cadastra o desafio na plataforma.</p></div>
+      <div class="p" data-s="2"><i>2</i><div class="icw" data-ic="pessoas"></div><h3>Desenvolvimento</h3><p>Equipes de alunos estudam, pesquisam e criam.</p></div>
+      <div class="p" data-s="3"><i>3</i><div class="icw" data-ic="quadro"></div><h3>Resultados</h3><p>Propostas e protótipos chegam pela plataforma.</p></div>
+      <div class="p" data-s="4"><i>4</i><div class="icw" data-ic="selo"></div><h3>Feedback</h3><p>A empresa avalia e escolhe a melhor solução.</p></div>
+    </div>
+  </section>
+
+  <!-- 06 CONTA -->
+  <section class="slide" id="conta" data-nome="Passo 1 · Conta">
+    <header class="cab"><span class="cod">// passo 1</span><h2 class="tit enx">Crie sua conta</h2></header>
+    <ol class="etapas">
+      <li class="en" style="--d:200"><b>1</b><span>Acesse <code>gpinovacao.senai.br</code></span></li>
+      <li class="en" style="--d:350"><b>2</b><span>Clique em <span class="mini-btn">CADASTRE SEU DESAFIO</span></span></li>
+      <li class="en" style="--d:500"><b>3</b><span>Na aba <b>CADASTRO</b>, preencha e aceite os termos</span></li>
+    </ol>
+    <div class="modal cx zoom" style="--d:300">
+      <div class="abas"><span>LOGIN</span><span class="on">CADASTRO</span></div>
+      <label>Nome completo*<span data-digita="Ana Souza" data-atraso="900"></span></label>
+      <label>E-mail*<span data-digita="ana@metalurgica.com.br" data-atraso="1600"></span></label>
+      <label>Senha*<span data-digita="••••••••" data-atraso="2700"></span></label>
+      <label>Confirmar senha*<span data-digita="••••••••" data-atraso="3200"></span></label>
+      <div class="tog"><i></i>Aceito o Termo de uso e a Política de Privacidade</div>
+      <div class="enviar">Cadastrar</div>
+    </div>
+  </section>
+
+  <!-- 07 EMPRESA -->
+  <section class="slide" id="empresa" data-nome="Empresa sem cadastro?">
+    <header class="cab"><span class="cod">// passo 2</span><h2 class="tit enx">Empresa sem cadastro?</h2></header>
+    <div class="sel-mock cx enx" style="--d:200">
+      <span class="lbl">Empresa*</span>
+      <div class="caixa">Selecione <i>▾</i></div>
+      <div class="vazio">Sua empresa não aparece na lista?</div>
+      <div class="link-novo">Clique aqui para cadastrar uma nova empresa</div>
+      <svg class="cursor2" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
+    <svg class="seta-emp" viewBox="0 0 120 60" fill="none"><path class="desenha" style="--d:900" d="M5 30H105M85 10l20 20-20 20" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="nova cx canto enr" style="--d:600">
+      <h3>Nova empresa</h3>
+      <div class="campo">Nome da empresa <b>*</b></div>
+      <div class="campo">CNPJ <b>*</b></div>
+      <div class="campo">Área de atuação <b>*</b> <i>▾</i></div>
+      <div class="campo">Porte <b>*</b> <i>▾</i></div>
+      <table class="porte" data-s="1">
+        <tr><th>Porte</th><th>Indústria</th><th>Comércio e serviços</th></tr>
+        <tr><td>Micro</td><td>até 19 pessoas</td><td>até 9 pessoas</td></tr>
+        <tr><td>Pequena</td><td>20 a 99</td><td>10 a 49</td></tr>
+        <tr><td>Média</td><td>100 a 499</td><td>50 a 99</td></tr>
+      </table>
+    </div>
+    <div class="dica-emp cx" data-s="2"><b>Dica:</b> depois de salvar, volte à ficha e clique em <b>Atualizar lista de empresas</b>.</div>
+  </section>
+
+  <!-- 08 FICHA -->
+  <section class="slide" id="ficha" data-nome="Passo 3 · Nova demanda">
+    <header class="cab"><span class="cod">// passo 3 · cadastre nova demanda</span><h2 class="tit enx">A ficha do desafio</h2></header>
+    <div class="form">
+      <div class="grupo cx" data-s="1"><span class="cod">o desafio</span>
+        <div class="campo">Nome da demanda</div><div class="campo">Descrição resumida</div><div class="campo">Benefícios esperados</div><div class="campo">Detalhamento</div><div class="campo">Restrições</div>
+      </div>
+      <div class="grupo cx" data-s="2"><span class="cod">onde e quem</span>
+        <div class="campo">Estado</div><div class="campo">Área de atuação</div><div class="campo">Empresa</div><div class="campo">Representante: nome, e-mail, telefone</div>
+      </div>
+      <div class="grupo cx" data-s="3"><span class="cod">prazo e parceria</span>
+        <div class="campo">Meses de vigência</div><div class="campo escola">Escola SENAI parceira <b style="color:var(--acento)">*</b><span class="sel">(SP) 9.90 Escola SENAI Avak Bedouian</span></div><div class="campo opc">Arquivo (opcional)</div>
+        <div class="salvar">Salvar</div>
+      </div>
+    </div>
+    <div class="dica-ficha en" style="--d:400">💡 Dá para usar um <b>nome fantasia</b> e não exibir o nome da empresa.</div>
+  </section>
+
+  <!-- 09 IMPACTO 2 -->
+  <section class="slide liso" id="regra" data-nome="A regra de ouro">
+    <div class="olho en" style="--d:100">// REGRA DE OURO</div>
+    <h1 class="mega"><span class="en" style="--d:200">DESCREVA O</span><span class="en destaque" style="--d:350" data-scr>DESAFIO,</span><span class="en" style="--d:500">NÃO A</span><span class="en azul" style="--d:650">TECNOLOGIA.</span></h1>
+  </section>
+
+  <!-- 10 BOM x RUIM -->
+  <section class="slide" id="comparar" data-nome="Bom desafio">
+    <header class="cab"><span class="cod">// 10 · na prática</span><h2 class="tit enx">Um bom desafio</h2></header>
+    <div class="vs ruim cx enx" style="--d:200"><span class="selo">✗</span><h3>Vago</h3><p>“Criar um aplicativo com IA para melhorar a empresa.”</p></div>
+    <div class="vs bom cx enr" style="--d:400"><span class="selo">✓</span><h3>Claro</h3><p>“Reduzir divergências na conferência de peças no recebimento do almoxarifado.”</p></div>
+    <ul class="chips">
+      <li data-s="1">Delimite o recorte</li><li data-s="2">Explique o impacto</li><li data-s="3">Declare os limites</li><li data-s="4">Conte o que já tentou</li><li data-s="5">Indique quem responde dúvidas</li>
+    </ul>
+  </section>
+
+  <!-- 11 FÓRMULA -->
+  <section class="slide" id="formula" data-nome="Fórmula do resumo">
+    <header class="cab"><span class="cod">// 11 · modelo</span><h2 class="tit enx">A fórmula do resumo</h2></header>
+    <div class="molde cx canto en" style="--d:200">
+      <p>Em <u data-digita="[etapa do processo]" data-atraso="500"></u>, <u data-digita="[quem]" data-atraso="1400"></u> enfrenta <u class="r" data-digita="[o desafio]" data-atraso="1900"></u>.</p>
+      <p>Ele ocorre <u data-digita="[quando / com que frequência]" data-atraso="2600"></u> e causa <u data-digita="[impacto]" data-atraso="3600"></u>.</p>
+      <p>Buscamos <u class="a" data-digita="[resultado desejado]" data-atraso="4200"></u>, respeitando <u data-digita="[limites]" data-atraso="5100"></u>.</p>
+    </div>
+  </section>
+
+  <!-- 12 NÚMEROS -->
+  <section class="slide" id="numeros" data-nome="Em números">
+    <header class="cab"><span class="cod">// 12 · a plataforma hoje</span><h2 class="tit enx">Em números</h2></header>
+    <div class="grade3 big">
+      <div class="card canto pop" style="--d:100"><b data-conta="504425" data-mil>0</b><p>usuários</p></div>
+      <div class="card canto pop" style="--d:250"><b data-conta="6842" data-mil>0</b><p>demandas da indústria</p></div>
+      <div class="card canto pop" style="--d:400"><b data-conta="137882" data-mil>0</b><p>soluções</p></div>
+      <div class="card canto pop" style="--d:550"><b data-conta="3776" data-mil>0</b><p>empresas</p></div>
+      <div class="card canto pop" style="--d:700"><b data-conta="84">0<small>%</small></b><p>demandas atendidas ativas</p></div>
+      <div class="card canto pop" style="--d:850"><b data-conta="279">0</b><p>SENAI Labs</p></div>
+    </div>
+    <div class="fonte">Fonte: gpinovacao.senai.br, consultado em 14/12/2026</div>
+  </section>
+
+  <!-- 13 FIM -->
+  <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
+    <div class="arte zoom"><img src="img/fim.png" alt="" onerror="this.style.display='none'"></div>
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100"><i></i>// SUA VEZ</div>
+    <h1 class="mega"><span class="en" style="--d:200">SEU DESAFIO</span><span class="en" style="--d:350">PODE SER A</span><span class="en destaque" style="--d:500" data-scr>PRÓXIMA</span><span class="en azul" style="--d:650">SOLUÇÃO.</span></h1>
+    <div class="btn pop" style="--d:900">gpinovacao.senai.br →</div>
+    <p class="sub en" style="--d:1100">Dúvidas? Fale com o interlocutor do seu estado na seção <b>Contato</b> do site.</p>
   </section>
 
 </div>
