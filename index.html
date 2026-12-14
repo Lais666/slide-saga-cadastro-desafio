@@ -155,73 +155,110 @@
   #ficha .campo.escola { border:3px solid var(--acento); background:#FFF4F4; box-shadow:0 0 0 6px rgba(215,20,29,.12); animation:brilha 2.2s ease-in-out infinite; }
   #ficha .campo.escola .sel { display:block; margin-top:8px; padding:10px 12px; border-radius:8px; background:var(--acento); color:#fff; font:800 18px/1.25 var(--txt); }
   @keyframes brilha { 0%,100%{box-shadow:0 0 0 6px rgba(215,20,29,.12)} 50%{box-shadow:0 0 0 14px rgba(215,20,29,.05)} }
-  /* ===== MODO CELULAR (retrato) ===== */
-  body.retrato .cab { left:60px; right:60px; top:110px; }
-  body.retrato .tit { font-size:76px; }
-  body.retrato .hud .e { left:60px; } body.retrato .hud .d { right:60px; }
-  body.retrato .hud .barra { left:60px; right:60px; }
-  body.retrato .lead { left:60px; top:330px; width:780px; }
-  body.retrato .slide .arte { left:0; top:auto; bottom:0; width:900px; height:720px; }
-  body.retrato .slide .arte img { width:1280px; height:720px; margin-left:-380px; }
-  body.retrato .slide .veu { background:linear-gradient(180deg, rgba(240,240,236,1) 0%, rgba(240,240,236,1) 52%, rgba(240,240,236,0) 66%); }
-  body.retrato .slide .olho { left:60px; top:130px; }
+  /* ===== CELULAR: página rolável, layout próprio ===== */
+  html:has(body.mobile), body.mobile { height:auto; overflow:auto; }
+  body.mobile { font-size:16px; }
+  body.mobile #deck, body.mobile .ctrl, body.mobile .aviso, body.mobile .hud, body.mobile .corte { display:none !important; }
+  .mtopo { position:sticky; top:0; z-index:50; background:rgba(240,240,236,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--linha); padding:12px 18px; display:flex; align-items:center; gap:10px; font:700 12px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--tinta2); }
+  .mtopo i { width:10px; height:10px; background:var(--acento); flex:none; }
+  .mtopo span { flex:1; } .mtopo b { color:var(--acento); }
+  .mbarra { position:absolute; left:0; bottom:-1px; height:3px; background:var(--acento); width:0; transition:width .2s; }
+  #mob { max-width:560px; margin:0 auto; }
+  body.mobile .slide { position:relative !important; display:block !important; width:auto !important; height:auto !important; transform:none !important; padding:36px 18px 40px; border-bottom:1px solid var(--linha); background:var(--papel); overflow:hidden; }
+  body.mobile .slide > * { position:relative !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; width:auto !important; height:auto; margin:0 0 18px; transform:none; }
+  body.mobile .slide:not(.vis) * { animation-play-state:paused !important; }
+  body.mobile .slide [data-s] { transition-delay:calc(var(--i,0) * 160ms); }
 
-  body.retrato #capa .arte { left:0; top:auto; bottom:0; width:900px; height:720px; }
-  body.retrato #capa .arte img { width:1280px; height:720px; margin-left:-380px; }
-  body.retrato #capa .veu { background:linear-gradient(180deg, rgba(240,240,236,1) 0%, rgba(240,240,236,1) 52%, rgba(240,240,236,0) 66%); }
-  body.retrato #capa h1 { left:52px; top:180px; font-size:150px; }
-  body.retrato #capa .sub { left:60px; top:450px; width:780px; font-size:27px; }
-  body.retrato #capa .btn { left:60px; top:640px; }
-  body.retrato #capa .nums { left:60px; top:770px; gap:44px; }
-  body.retrato #capa .nums div { font-size:56px; }
-  body.retrato #capa .c3 { left:560px; top:655px; }
-  body.retrato #capa .c1 { left:60px; top:1430px; }
-  body.retrato #capa .c2 { left:470px; top:1500px; }
-  body.retrato #capa .sig { display:none; }
+  body.mobile .cab { margin-bottom:22px !important; }
+  body.mobile .cab .cod, body.mobile .cod { font-size:11px; letter-spacing:.18em; }
+  body.mobile .tit { font-size:38px; margin-top:8px; }
+  body.mobile .cab::after { width:64px; height:4px; margin-top:14px; }
+  body.mobile .mega, body.mobile #capa h1, body.mobile #impacto h1, body.mobile #regra h1, body.mobile #fim h1 { font-size:58px !important; line-height:.95; }
+  body.mobile .slide .olho { font-size:11px !important; letter-spacing:.2em !important; }
+  body.mobile .texto, body.mobile .lead { font-size:17px; line-height:1.5; }
 
-  body.retrato #impacto h1, body.retrato #regra h1, body.retrato #fim h1 { left:52px; top:190px; font-size:112px; }
-  body.retrato #regra h1 { top:420px; font-size:124px; }
-  body.retrato #regra .olho { top:360px; }
-  body.retrato #regra::after { right:-260px; top:auto; bottom:-200px; }
-  body.retrato #fim .btn { left:60px; top:690px; }
-  body.retrato #fim .sub { left:60px; top:790px; width:780px; }
+  /* heróis com imagem */
+  body.mobile .slide .veu, body.mobile #capa .cursor, body.mobile #capa .ripple, body.mobile #capa .sig { display:none !important; }
+  body.mobile .slide .arte { order:-1; margin:-36px -18px 22px !important; width:auto !important; height:auto !important; border-bottom:1px solid var(--linha); }
+  body.mobile .slide .arte img { width:100% !important; height:auto !important; margin:0 !important; aspect-ratio:16/10; object-fit:cover; object-position:72% 50%; }
+  body.mobile #capa, body.mobile #impacto, body.mobile #fim { display:flex !important; flex-direction:column; }
+  body.mobile #capa .sub, body.mobile #fim .sub { font-size:17px; line-height:1.5; }
+  body.mobile #capa .btn, body.mobile #fim .btn { align-self:stretch; text-align:center; font-size:16px; padding:18px; border-radius:14px; }
+  body.mobile #capa .nums { display:grid !important; grid-template-columns:repeat(3,1fr); gap:10px; }
+  body.mobile #capa .nums div { font-size:28px; background:#fff; border:1px solid var(--linha); border-radius:14px; padding:14px 10px; text-align:center; }
+  body.mobile #capa .nums small { font-size:10px; letter-spacing:.06em; }
+  body.mobile #capa .chip { display:inline-flex; margin:0 8px 8px 0; font-size:14px; padding:10px 14px; }
+  body.mobile #capa .c1, body.mobile #capa .c2, body.mobile #capa .c3 { order:5; align-self:flex-start; }
+  body.mobile #regra { padding:70px 18px; }
+  body.mobile #regra::after { width:320px; height:320px; right:-140px; top:auto; bottom:-140px; }
 
-  body.retrato #saga .grade3 { left:60px; right:60px; top:450px; grid-template-columns:1fr; gap:24px; }
-  body.retrato .card { padding:28px 32px; }
+  /* cards */
+  body.mobile .grade2, body.mobile .grade3, body.mobile .grade4 { display:grid; grid-template-columns:1fr; gap:14px; }
+  body.mobile .card { padding:20px 20px 22px; gap:10px; border-radius:16px; }
+  body.mobile .card .icw { width:40px; height:40px; }
+  body.mobile .card h3 { font-size:26px; }
+  body.mobile .card p { font-size:15px; }
+  body.mobile .cx { border-radius:16px; }
 
-  body.retrato #vantagens .lista { left:60px; top:330px; width:780px; }
-  body.retrato #vantagens .zero { left:60px; top:880px; width:780px; }
+  body.mobile .lista li { font-size:17px; padding:14px 0 14px 28px; }
+  body.mobile .lista li::before { top:25px; }
+  body.mobile #vantagens .zero { padding:24px; }
+  body.mobile #vantagens .zero b { font-size:84px; margin:10px 0 4px; }
+  body.mobile #vantagens .zero p { font-size:15px; }
 
-  body.retrato #jornada .trilho { display:none; }
-  body.retrato #jornada .passos { left:60px; top:340px; width:780px; grid-template-columns:1fr 1fr; gap:60px 40px; }
-  body.retrato #jornada .p i { margin-bottom:20px; }
+  body.mobile #jornada .trilho { display:none !important; }
+  body.mobile #jornada .passos { display:grid; grid-template-columns:1fr; gap:0; border-left:3px dashed var(--linha); margin-left:22px !important; padding-left:0; }
+  body.mobile #jornada .p { display:grid; grid-template-columns:46px 1fr; column-gap:14px; padding:0 0 22px; margin-left:-25px; }
+  body.mobile #jornada .p i { grid-row:span 3; width:46px; height:46px; font-size:24px; margin:0; box-shadow:0 0 0 6px var(--papel); }
+  body.mobile #jornada .p .icw { display:none; }
+  body.mobile #jornada .p h3 { margin:6px 0 4px; font-size:26px; }
+  body.mobile #jornada .p p { font-size:15px; }
 
-  body.retrato #conta .etapas { left:60px; top:330px; width:780px; gap:26px; }
-  body.retrato #conta .modal { left:130px; top:720px; width:640px; }
+  body.mobile #conta .etapas { gap:14px; }
+  body.mobile #conta .etapas li { font-size:16px; gap:12px; }
+  body.mobile #conta .etapas li > b:first-child { width:38px; height:38px; font-size:20px; }
+  body.mobile #conta code { font-size:15px; }
+  body.mobile .mini-btn { font-size:12px; padding:6px 10px; white-space:nowrap; }
+  body.mobile #conta .modal { padding:20px 22px 24px; }
+  body.mobile #conta label { font-size:13px; } body.mobile #conta label span { font-size:17px; }
+  body.mobile #conta .tog { font-size:13px; } body.mobile #conta .enviar { font-size:16px; padding:14px; }
+  body.mobile #conta .abas { font-size:14px; }
 
-  body.retrato #empresa .sel-mock { left:60px; top:320px; width:780px; }
-  body.retrato #empresa .cursor2 { left:600px; top:250px; }
-  body.retrato #empresa .seta-emp { left:390px; top:705px; transform:rotate(90deg); }
-  body.retrato #empresa .nova { left:60px; top:790px; width:780px; }
-  body.retrato #empresa .dica-emp { left:60px; top:1380px; width:780px; }
+  body.mobile #empresa .sel-mock { padding:20px; }
+  body.mobile #empresa .lbl { font-size:14px; }
+  body.mobile #empresa .caixa { font-size:16px; padding:12px 14px; }
+  body.mobile #empresa .vazio { font-size:16px; }
+  body.mobile #empresa .link-novo { font-size:16px; }
+  body.mobile #empresa .cursor2 { display:none; }
+  body.mobile #empresa .seta-emp { display:block; width:60px; height:30px; margin:0 auto 14px !important; transform:rotate(90deg); }
+  body.mobile #empresa .nova { padding:20px; }
+  body.mobile #empresa .nova h3 { font-size:24px; }
+  body.mobile #empresa .nova .campo { font-size:15px; padding:10px 12px; }
+  body.mobile #empresa .porte { font-size:13px; }
+  body.mobile #empresa .dica-emp { font-size:15px; padding:16px 18px; }
 
-  body.retrato #ficha .form { left:60px; top:320px; width:780px; grid-template-columns:1fr; gap:18px; }
-  body.retrato #ficha .grupo { flex-direction:row; flex-wrap:wrap; padding:22px 24px; gap:10px; }
-  body.retrato #ficha .grupo .cod, body.retrato #ficha .salvar { width:100%; }
-  body.retrato #ficha .campo { width:calc(50% - 5px); font-size:20px; }
-  body.retrato #ficha .campo.escola { width:100%; }
-  body.retrato #ficha .dica-ficha { left:60px; top:auto; bottom:90px; width:780px; }
+  body.mobile #ficha .form { display:grid; grid-template-columns:1fr; gap:14px; }
+  body.mobile #ficha .grupo { padding:18px; gap:8px; }
+  body.mobile #ficha .campo { font-size:15px; padding:12px 14px; }
+  body.mobile #ficha .campo.escola .sel { font-size:15px; }
+  body.mobile #ficha .salvar { font-size:16px; padding:14px; }
+  body.mobile #ficha .dica-ficha { font-size:15px; background:#fff; border:1px solid var(--linha); border-radius:14px; padding:14px 16px; }
 
-  body.retrato #comparar .vs { width:780px; left:60px; }
-  body.retrato #comparar .ruim { top:330px; } body.retrato #comparar .bom { top:620px; }
-  body.retrato #comparar .chips { left:60px; top:930px; width:780px; }
+  body.mobile #comparar .vs { padding:22px 20px; }
+  body.mobile #comparar h3 { font-size:28px; } body.mobile #comparar .vs p { font-size:17px; }
+  body.mobile #comparar .selo { font-size:40px; right:18px; top:16px; }
+  body.mobile #comparar .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  body.mobile #comparar .chips li { font-size:14px; padding:10px 12px; }
 
-  body.retrato #formula .molde { left:60px; top:330px; width:780px; padding:40px; }
-  body.retrato #formula .molde p { font-size:36px; }
+  body.mobile #formula .molde { padding:22px 20px; }
+  body.mobile #formula .molde p { font-size:19px; line-height:1.7; margin-bottom:14px; }
+  body.mobile #formula u { border-bottom-width:3px; }
 
-  body.retrato #numeros .grade3.big { left:60px; right:60px; top:330px; grid-template-columns:1fr 1fr; }
-  body.retrato #numeros .big .card b { font-size:70px; }
-  body.retrato #numeros .fonte { left:60px; top:auto; bottom:90px; }
+  body.mobile #numeros .grade3.big { grid-template-columns:1fr 1fr; gap:12px; }
+  body.mobile #numeros .big .card { padding:18px 16px; }
+  body.mobile #numeros .big .card b { font-size:36px; }
+  body.mobile #numeros .big .card p { font-size:13px; }
+  body.mobile #numeros .fonte { font-size:11px; }
 </style>
 </head>
 <body data-titulo="Saga SENAI de Inovação · Cadastro de Desafios" data-tema="papel">
@@ -416,15 +453,6 @@
   </section>
 
 </div>
-<script>
-  /* celular em pé: palco vertical 900x1600 */
-  (function(){
-    const retrato = () => innerHeight > innerWidth && innerWidth < 900;
-    const r = retrato();
-    if (r) { document.body.dataset.palco = "900x1600"; document.body.classList.add("retrato"); }
-    let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (retrato() !== r) location.reload(); }, 300); });
-  })();
-</script>
 <script src="deck/deck.js?v=2"></script>
 <script>
   // cursor animado que "clica" no botão ao entrar na capa
@@ -451,6 +479,37 @@
       },
       sai(){ limpa(); }
     });
+  })();
+</script>
+<script>
+  /* ===== celular: vira página rolável ===== */
+  (function(){
+    const ehCel = () => innerWidth < 760;
+    let modo = ehCel();
+    addEventListener("resize", () => { if (ehCel() !== modo) location.reload(); });
+    if (!modo) return;
+    const b = document.body; b.classList.add("mobile");
+    const topo = document.createElement("div"); topo.className = "mtopo";
+    topo.innerHTML = '<i></i><span>Saga SENAI · Cadastro de desafios</span><b id="mN">1/13</b><div class="mbarra" id="mB"></div>';
+    const mob = document.createElement("div"); mob.id = "mob";
+    const slides = [...document.querySelectorAll(".slide")];
+    slides.forEach(s => { s.hidden = false; s.removeAttribute("hidden"); mob.append(s); s.querySelectorAll("[data-s]").forEach((e,i) => e.style.setProperty("--i", i)); });
+    b.prepend(mob); b.prepend(topo);
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting || e.target.classList.contains("vis")) return;
+      const s = e.target; s.classList.add("vis");
+      s.querySelectorAll("[data-s]").forEach(x => x.classList.add("on"));
+      s.querySelectorAll("[data-scr]").forEach(x => Deck.embaralha && Deck.embaralha(x));
+      s.querySelectorAll("[data-conta]").forEach(x => setTimeout(() => Deck.conta(x), 300));
+      s.querySelectorAll("[data-digita]").forEach(x => Deck.digita && Deck.digita(x));
+    }), { threshold: .25 });
+    slides.forEach(s => io.observe(s));
+    addEventListener("scroll", () => {
+      const h = document.documentElement, f = h.scrollTop / (h.scrollHeight - innerHeight || 1);
+      document.getElementById("mB").style.width = (f*100) + "%";
+      let n = 1; slides.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight*.4) n = i+1; });
+      document.getElementById("mN").textContent = n + "/" + slides.length;
+    }, { passive: true });
   })();
 </script>
 </body>
